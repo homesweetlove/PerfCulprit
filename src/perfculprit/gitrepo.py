@@ -212,7 +212,8 @@ def parse_diff(diff: bytes) -> list[Hunk]:
     kind = "modified"
     in_header = submodule = False
     skip = 0  # body lines left in the current hunk; content may itself look like a header
-    for line in diff.split(b"\n"):
+    for number in range(diff.count(b"\n") + 1):
+        line = diff.split(b"\n")[number]
         if skip and line[:1] in (b"+", b"-"):
             skip -= 1
             continue

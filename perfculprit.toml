@@ -1,0 +1,5 @@
+# The cases in evaluation/ have benchmarks of their own, so name the one to measure.
+[[workload]]
+name = "parse_diff"
+file = "benchmarks/bench_diff.py"
+function = "bench_parse_diff"
