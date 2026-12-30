@@ -1,0 +1,21 @@
+{
+  "id": "06-markdown-outline",
+  "title": "Markdown outline: modernise string formatting and use early returns",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "Equivalent rewrites: nested ifs became early returns, a number became a named constant and format calls became f-strings, all in code that is a tiny share of the run.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 4.7857,
+      "peak_kib": 214.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 4.6121,
+      "peak_kib": 214.8,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "07-job-dispatcher",
+  "title": "Dispatcher: allow cancelling a running batch and expose worker statistics",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "jobs/dispatcher.py::Dispatcher._await_batch"
+  ],
+  "why": "_await_batch replaced the blocking wait on the batch's event with a loop that sleeps 2 ms between checks, so every short batch is noticed only after a full sleep.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.7198,
+      "peak_kib": 18.2,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 10.6045,
+      "peak_kib": 18.3,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 1.7471,
+      "peak_kib": 18.2,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

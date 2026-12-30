@@ -1,0 +1,62 @@
+name: AI Code Regression Hunter
+description: Compare performance before and after a pull request, and prove which change made it slower
+branding:
+  icon: trending-down
+  color: red
+inputs:
+  base:
+    description: Revision before the change. Default is the pull request base, or the parent commit.
+    default: ''
+  config:
+    description: Configuration file. Default is reghunt.toml, or automatic discovery of bench_*.py.
+    default: ''
+  python:
+    description: Python 3.11 or newer with the project's dependencies installed
+    default: python3
+  fail-on:
+    description: "regression: fail the job when a regression is found; none: only report. Default comes from the configuration (regression)."
+    default: ''
+  lang:
+    description: "Report language: ko or en. Default comes from the configuration."
+    default: ''
+  pr-comment:
+    description: Keep one report comment on the pull request (needs pull-requests write)
+    default: 'false'
+  github-token:
+    description: Token for the comment. Measured code never receives it.
+    default: ${{ github.token }}
+outputs:
+  verdict:
+    description: "regression, improvement, no_change, inconclusive, not_comparable or error"
+    value: ${{ steps.measure.outputs.verdict }}
+  report-dir:
+    description: Directory with report.json, report.md and report.html
+    value: ${{ steps.measure.outputs.report-dir }}
+runs:
+  using: composite
+  steps:
+    - id: measure
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_PYTHON: ${{ inputs.python }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action_measure.sh"
+    - if: inputs.pr-comment == 'true' && steps.measure.outputs.has-report == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        INPUT_PYTHON: ${{ inputs.python }}
+        INPUT_LANG: ${{ inputs.lang }}
+        REPORT_DIR: ${{ steps.measure.outputs.report-dir }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action_comment.sh"
+    - shell: bash
+      env:
+        EXIT_CODE: ${{ steps.measure.outputs.exit-code }}
+        HAS_REPORT: ${{ steps.measure.outputs.has-report }}
+        VERDICT: ${{ steps.measure.outputs.verdict }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action_finish.sh"

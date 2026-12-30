@@ -1,0 +1,8 @@
+{
+ "id": "08-window-default",
+ "title": "Smoother peaks",
+ "expected": "none",
+ "metrics": [],
+ "causes": [],
+ "why": "Looks larger, but the window has only 120 values and the file dominates."
+}

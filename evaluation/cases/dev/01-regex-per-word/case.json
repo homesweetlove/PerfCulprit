@@ -1,0 +1,12 @@
+{
+ "id": "01-regex-per-word",
+ "title": "Validate words with a pattern",
+ "expected": "regression",
+ "metrics": [
+  "time"
+ ],
+ "causes": [
+  "words/stats.py::keep"
+ ],
+ "why": "The pattern string is rebuilt and looked up for every word."
+}

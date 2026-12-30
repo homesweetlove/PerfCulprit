@@ -1,0 +1,21 @@
+{
+  "id": "21-parcel-outlines",
+  "title": "Parcels: split the geometry module into measure and clean, keep the old import path",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "Functions only moved to new modules and are re-exported under the old path, their bodies are unchanged apart from names and docstrings.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 0.8861,
+      "peak_kib": 15.8,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 0.8878,
+      "peak_kib": 15.8,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "03-named-intermediates",
+ "title": "Split helpers and add hints",
+ "expected": "regression",
+ "metrics": [
+  "memory"
+ ],
+ "causes": [
+  "words/stats.py::summary"
+ ],
+ "why": "The local name keeps the token list alive while the table is sorted."
+}

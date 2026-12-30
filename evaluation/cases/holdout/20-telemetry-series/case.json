@@ -1,0 +1,30 @@
+{
+  "id": "20-telemetry-series",
+  "title": "Telemetry: return plain lists from the series loader and add unit labels",
+  "expected": "regression",
+  "metrics": [
+    "memory"
+  ],
+  "causes": [
+    "telemetry/series.py::load_series"
+  ],
+  "why": "load_series returns a list of float objects (about 32 bytes per sample) instead of a packed array of doubles (8 bytes per sample).",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 3.5001,
+      "peak_kib": 249.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 3.6195,
+      "peak_kib": 1172.0,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 3.5024,
+      "peak_kib": 249.9,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

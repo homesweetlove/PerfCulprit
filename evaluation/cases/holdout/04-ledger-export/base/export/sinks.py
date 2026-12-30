@@ -1,0 +1,18 @@
+"""Targets for the encoded text."""
+import zlib
+
+
+class ChecksumSink:
+    """Count and checksum the text without storing it."""
+
+    def __init__(self):
+        self.size = 0
+        self.checksum = 0
+
+    def write(self, text):
+        data = text.encode("utf-8")
+        self.size += len(data)
+        self.checksum = zlib.crc32(data, self.checksum)
+
+    def result(self):
+        return (self.size, self.checksum)

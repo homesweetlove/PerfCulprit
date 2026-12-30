@@ -1,0 +1,30 @@
+{
+  "id": "10-sensor-grid",
+  "title": "Sensor grid: be more careful at cell borders and add a bounding box helper",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "spatial/grid.py::GridIndex.candidates"
+  ],
+  "why": "The default of the reach argument went from 1 to 2 cells, so each query scans 25 instead of 9 cells although one ring already covers the largest radius.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 3.5673,
+      "peak_kib": 260.6,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 7.1,
+      "peak_kib": 260.6,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 3.5395,
+      "peak_kib": 260.6,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,1 @@
+"""Verify simple concatenated archives."""

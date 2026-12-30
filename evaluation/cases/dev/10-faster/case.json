@@ -1,0 +1,8 @@
+{
+ "id": "10-faster",
+ "title": "Drop the visited set lookups",
+ "expected": "none",
+ "metrics": [],
+ "causes": [],
+ "why": ""
+}

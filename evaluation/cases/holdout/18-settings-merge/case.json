@@ -1,0 +1,21 @@
+{
+  "id": "18-settings-merge",
+  "title": "Settings: protect the defaults from mutation and check section names while merging",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "The deep copy runs once per merge on a tiny dictionary and the new membership test and inner loop run over four section names, while reading the text dominates.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 3.848,
+      "peak_kib": 283.7,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 3.8311,
+      "peak_kib": 297.4,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

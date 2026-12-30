@@ -1,0 +1,30 @@
+{
+  "id": "14-lift-simulation",
+  "title": "Simulation: make the event queue easy to inspect while debugging and tidy statistics",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "simulation/events.py::EventQueue.push"
+  ],
+  "why": "EventQueue.push appends and re-sorts the whole list of pending events instead of doing a logarithmic heap push.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 0.7566,
+      "peak_kib": 113.6,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 8.7129,
+      "peak_kib": 115.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 0.7602,
+      "peak_kib": 113.6,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

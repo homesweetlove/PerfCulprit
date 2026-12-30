@@ -1,0 +1,30 @@
+{
+  "id": "23-status-tables",
+  "title": "Status tables: compute column widths once, align numbers through a shared helper",
+  "expected": "regression",
+  "metrics": [
+    "leak"
+  ],
+  "causes": [
+    "tables/table.py::Table.widths"
+  ],
+  "why": "An unbounded lru_cache on the method Table.widths uses the instance as key, so every table ever rendered stays referenced by the cache together with its rows.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 0.4366,
+      "peak_kib": 48.7,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 0.3858,
+      "peak_kib": 90.4,
+      "leak_kib_per_call": 61.369
+    },
+    "head_with_causes_undone": {
+      "time_ms": 0.3907,
+      "peak_kib": 37.8,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

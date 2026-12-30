@@ -1,0 +1,12 @@
+{
+ "id": "07-unbounded-history",
+ "title": "Keep recent results",
+ "expected": "regression",
+ "metrics": [
+  "leak"
+ ],
+ "causes": [
+  "logs/reader.py::remember"
+ ],
+ "why": "The dictionary is never trimmed. Base also grows for its first 100 calls and then stops."
+}

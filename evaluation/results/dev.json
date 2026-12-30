@@ -1,0 +1,458 @@
+{
+ "split": "dev",
+ "burners": 0,
+ "tool": "817d1dc703fba71f",
+ "environment": {
+  "platform": "Linux 6.18.44-fc-v5796 x86_64",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cores": 4,
+  "python": "3.13.18",
+  "run_queue_wait": true
+ },
+ "summary": {
+  "regressions": 8,
+  "detected": 8,
+  "metrics_exact": 7,
+  "cause_named": 8,
+  "cause_only_true": 8,
+  "harmless": 3,
+  "false_alarms": 0,
+  "inconclusive": 0,
+  "errors": 0,
+  "single_run_false_alarms": 5,
+  "single_run_pairs": 120
+ },
+ "cases": [
+  {
+   "id": "01-regex-per-word",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "words/stats.py::keep"
+   ],
+   "causes": [
+    "words/stats.py::keep"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 5.119420773675418,
+   "null_ratio": 1.0023908570299151,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9916621396652939,
+    1.0252541119483016,
+    1.0063847573814795,
+    1.0152124150412336,
+    1.0004637452040908,
+    0.9976341107783732,
+    1.0031485087581429,
+    0.6182903274800171,
+    0.9843662405947996,
+    1.0172835501260873
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 21.2
+  },
+  {
+   "id": "02-mild-extra-pass",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time",
+    "memory"
+   ],
+   "expected_causes": [
+    "words/stats.py::count"
+   ],
+   "causes": [
+    "words/stats.py::count"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 2.205417023126752,
+   "null_ratio": 0.9968126989155337,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.961712493245262,
+    0.9980099052646747,
+    0.9980340578553246,
+    1.01200353122326,
+    1.0041779496938155,
+    0.9857519612952178,
+    0.985753881518479,
+    1.0070577377416605,
+    0.9945406031355302,
+    1.0004593882924853
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 27.6
+  },
+  {
+   "id": "03-named-intermediates",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "memory"
+   ],
+   "metrics": [
+    "memory"
+   ],
+   "expected_causes": [
+    "words/stats.py::summary"
+   ],
+   "causes": [
+    "words/stats.py::summary"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.0115646276903205,
+   "null_ratio": 1.001532224472762,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9536210091366758,
+    1.006488919236323,
+    0.9973469489922053,
+    0.9900358703254054,
+    1.006290004436437,
+    1.0020961211640276,
+    1.0046904805148524,
+    0.9995279632087274,
+    1.0082524336198921,
+    0.9992715543754757
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 22.0
+  },
+  {
+   "id": "04-cache-removed",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "shop/inventory.py::rates"
+   ],
+   "causes": [
+    "shop/inventory.py::rates"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 73.68941834165828,
+   "null_ratio": 0.9980606864813992,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.042766814897165,
+    1.000503894112539,
+    0.9704315053700651,
+    0.9927267099969049,
+    1.0145776257362498,
+    1.8035984353651673,
+    0.9197288840390633,
+    0.5947463529650214,
+    0.9788731006853717,
+    1.0325631969886933
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 22.7
+  },
+  {
+   "id": "05-deepcopy-items",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time",
+    "memory"
+   ],
+   "metrics": [
+    "time",
+    "memory"
+   ],
+   "expected_causes": [
+    "shop/inventory.py::Inventory.discounted"
+   ],
+   "causes": [
+    "shop/inventory.py::Inventory.discounted"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 11.870844942953532,
+   "null_ratio": 1.0049604133692054,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0274792519953455,
+    1.1255823292567684,
+    0.9982553470993891,
+    1.0124259012059105,
+    0.982125836438514,
+    0.9075516444347159,
+    1.0112736927660964,
+    0.9988032093382274,
+    1.7765771800704167,
+    0.9787541991849014
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 18.9
+  },
+  {
+   "id": "06-read-everything",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "memory"
+   ],
+   "metrics": [
+    "memory"
+   ],
+   "expected_causes": [
+    "logs/reader.py::read"
+   ],
+   "causes": [
+    "logs/reader.py::read"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.080568045282989,
+   "null_ratio": 0.9985977976980134,
+   "rounds": 20,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9887186936088997,
+    0.8398695090319693,
+    0.9913272974659125,
+    0.9850969819693897,
+    1.0566276820892013,
+    0.9443805828461561,
+    1.014147060355873,
+    1.0023961971280864,
+    0.9774308727861534,
+    1.0143710273080035,
+    0.9992153869777904,
+    1.0159715195379189,
+    0.9967336421184274,
+    0.9887033479825406,
+    1.0080506092676984,
+    0.9884117921191087,
+    0.9981685603051528,
+    1.156153854742578,
+    0.9934176635663681,
+    1.2352545568119888
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 56.9
+  },
+  {
+   "id": "07-unbounded-history",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "leak"
+   ],
+   "metrics": [
+    "leak"
+   ],
+   "expected_causes": [
+    "logs/reader.py::remember"
+   ],
+   "causes": [
+    "logs/reader.py::remember"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 0.98900136003036,
+   "null_ratio": 1.0137882680147547,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0239308754425789,
+    1.0527592506609225,
+    0.9953701479528814,
+    1.0261247837566918,
+    1.0219200104156367,
+    0.9973426533290117,
+    1.0038914968107524,
+    1.0162788290080251,
+    1.0196520044261268,
+    0.7834412317108316
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 103.0
+  },
+  {
+   "id": "08-window-default",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.0058693115889423,
+   "null_ratio": 0.9905322713852739,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9049305479635317,
+    0.994616901777694,
+    0.9147082418213278,
+    1.0015422940140295,
+    0.9882153093755192,
+    1.0075823781931188,
+    1.0017854208681543,
+    1.0087290562184346,
+    0.9848759370907837,
+    0.9724758741429982
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 50.1
+  },
+  {
+   "id": "09-two-causes",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "grid/path.py::<module>",
+    "grid/path.py::cost"
+   ],
+   "causes": [
+    "grid/path.py::cost",
+    "grid/path.py::<module>"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 9.328796701634584,
+   "null_ratio": 0.9803182302178383,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9428180093174865,
+    0.9328714688444275,
+    1.0135716817874745,
+    0.7360403921473045,
+    0.9924506155211044,
+    1.000441184538383,
+    1.001356715678975,
+    0.9588122180174165,
+    0.9875333304984611,
+    1.0589014428684345
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 35.8
+  },
+  {
+   "id": "10-faster",
+   "expected": "none",
+   "verdict": "improvement",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 0.9331458393809251,
+   "null_ratio": 0.9831042788906301,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0068200690182036,
+    0.7749372319896952,
+    1.0647140779052393,
+    1.002195506276876,
+    1.0058647059594588,
+    0.9343752532240094,
+    0.9287235792033964,
+    1.0116206673496637,
+    1.0513974321330637,
+    0.9410541458100605
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 17.4
+  },
+  {
+   "id": "11-rename-and-hints",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.0035925322965518,
+   "null_ratio": 1.0028705708689496,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9602305426858548,
+    1.010780346565931,
+    1.0052321190047542,
+    0.9997189870954524,
+    1.0069774295644196,
+    0.9986425681321699,
+    1.0214962482030048,
+    1.0091764704172888,
+    0.9705613417389076,
+    0.9975349002585318
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 18.3
+  }
+ ]
+}

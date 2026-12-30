@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest -q
+  action:
+    name: Action finds a planted regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          path: tool
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Turn the example into a repository with two commits
+        run: tool/examples/make_demo.sh demo && mv demo/.git demo/* .
+      - uses: ./tool
+        id: hunt
+        continue-on-error: true
+      - name: Check the result
+        env:
+          OUTCOME: ${{ steps.hunt.outcome }}
+          VERDICT: ${{ steps.hunt.outputs.verdict }}
+          REPORT: ${{ steps.hunt.outputs.report-dir }}
+        run: |
+          test "$OUTCOME" = failure
+          test "$VERDICT" = regression
+          grep -q 'shop/orders.py::unique_customers' "$REPORT/report.md"

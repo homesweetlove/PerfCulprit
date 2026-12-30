@@ -1,0 +1,30 @@
+{
+  "id": "11-address-match",
+  "title": "Address matching: keep the edit table for later alignment output and tidy normalisation",
+  "expected": "regression",
+  "metrics": [
+    "memory"
+  ],
+  "causes": [
+    "matching/distance.py::edit_distance"
+  ],
+  "why": "edit_distance keeps every row of the edit table until it returns instead of only the previous one, so its peak memory is quadratic in the text length.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 21.2821,
+      "peak_kib": 11.4,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 21.3736,
+      "peak_kib": 894.7,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 21.2312,
+      "peak_kib": 11.4,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "08-session-registry",
+  "title": "Sessions: record when a session was closed and make closing idempotent",
+  "expected": "regression",
+  "metrics": [
+    "leak"
+  ],
+  "causes": [
+    "sessions/registry.py::SessionRegistry.close"
+  ],
+  "why": "close only marks the session as closed instead of removing it from the process-wide registry, so every closed session and its data stay alive forever.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.1048,
+      "peak_kib": 2.0,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 1.1546,
+      "peak_kib": 19.8,
+      "leak_kib_per_call": 18.646
+    },
+    "head_with_causes_undone": {
+      "time_ms": 1.1428,
+      "peak_kib": 1.9,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

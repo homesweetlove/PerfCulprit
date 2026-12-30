@@ -1,0 +1,41 @@
+{
+  "id": "17-sales-report",
+  "title": "Sales report: avoid mutating shared totals, show each product's rank, reorganise the layout",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "sales/summary.py::totals_by_product",
+    "sales/ranking.py::ranked"
+  ],
+  "why": "Two separate causes: totals_by_product copies the whole dictionary for every sale, and ranked finds each product's place with list.index instead of counting along.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 0.5144,
+      "peak_kib": 113.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 2.5713,
+      "peak_kib": 115.3,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 0.5001,
+      "peak_kib": 113.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_only_totals_by_product_undone": {
+      "time_ms": 1.0775,
+      "peak_kib": 114.4,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_only_ranked_undone": {
+      "time_ms": 1.9972,
+      "peak_kib": 114.7,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

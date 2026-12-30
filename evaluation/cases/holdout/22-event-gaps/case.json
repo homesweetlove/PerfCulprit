@@ -1,0 +1,30 @@
+{
+  "id": "22-event-gaps",
+  "title": "Event log: accept a second time stamp format and simplify the severity counts",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "eventlog/stamps.py::parse_stamp"
+  ],
+  "why": "parse_stamp tries a list of formats with datetime.strptime, which is far slower than the former fromisoformat call and runs for every warning or error line.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 2.6031,
+      "peak_kib": 4.4,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 6.4954,
+      "peak_kib": 6.0,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 2.6214,
+      "peak_kib": 4.4,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

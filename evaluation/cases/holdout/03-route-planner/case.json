@@ -1,0 +1,30 @@
+{
+  "id": "03-route-planner",
+  "title": "Route planner: report unreachable stops clearly and simplify the path reconstruction",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "routes/search.py::shortest_path"
+  ],
+  "why": "shortest_path lost the early exit when the target is settled, so every short trip explores the whole road network.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.7447,
+      "peak_kib": 36.5,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 12.6969,
+      "peak_kib": 83.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 1.7467,
+      "peak_kib": 36.5,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

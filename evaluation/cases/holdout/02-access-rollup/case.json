@@ -1,0 +1,21 @@
+{
+  "id": "02-access-rollup",
+  "title": "Rename parser internals, add type hints and docstrings to the access log rollup",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "Only names, annotations, docstrings and the once-per-report header formatting changed; the per-line work is the same.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 5.0851,
+      "peak_kib": 503.7,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 5.0357,
+      "peak_kib": 503.7,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

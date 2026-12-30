@@ -1,0 +1,30 @@
+{
+  "id": "16-feed-collector",
+  "title": "Feed collector: name the failing feed in errors and share the entry parser",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "feeds/pipeline.py::fetch_all"
+  ],
+  "why": "fetch_all awaits one feed after the other to attach the feed name to errors, so the network waits add up instead of overlapping under gather.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 3.574,
+      "peak_kib": 244.4,
+      "leak_kib_per_call": 0.035
+    },
+    "head": {
+      "time_ms": 19.1928,
+      "peak_kib": 173.7,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 3.5215,
+      "peak_kib": 179.1,
+      "leak_kib_per_call": 0.026
+    }
+  }
+}

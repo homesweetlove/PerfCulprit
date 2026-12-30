@@ -1,0 +1,30 @@
+{
+  "id": "19-archive-check",
+  "title": "Archive check: lower the memory footprint on small devices and report the failing member",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "archive/settings.py::<module>"
+  ],
+  "why": "The module constant BLOCK_SIZE went from 64 KiB to 256 bytes, so the unchanged block loop runs about 250 times more often per member.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 0.5033,
+      "peak_kib": 132.1,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 2.0944,
+      "peak_kib": 5.1,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 0.5,
+      "peak_kib": 132.1,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "02-mild-extra-pass",
+ "title": "Normalise words before counting",
+ "expected": "regression",
+ "metrics": [
+  "time"
+ ],
+ "causes": [
+  "words/stats.py::count"
+ ],
+ "why": "Every word is rebuilt character by character."
+}

@@ -1,0 +1,13 @@
+{
+ "id": "09-two-causes",
+ "title": "Robust solver",
+ "expected": "regression",
+ "metrics": [
+  "time"
+ ],
+ "causes": [
+  "grid/path.py::<module>",
+  "grid/path.py::cost"
+ ],
+ "why": "The search runs twice, and the cost table is rebuilt for every edge."
+}

@@ -1,0 +1,238 @@
+{
+ "tool": "817d1dc703fba71f",
+ "threshold_pct": 10,
+ "rows": [
+  {
+   "slowdown_pct": 5,
+   "verdicts": {
+    "no_change": 10
+   },
+   "runs": [
+    {
+     "verdict": "no_change",
+     "ratio": 1.0550884950962152,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.051286464038877,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.050872137202601,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.05541127566013,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.0481125165624767,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.05013564401655,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.0515037434528405,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.0491686392822106,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.0433943159836705,
+     "rounds": 10
+    },
+    {
+     "verdict": "no_change",
+     "ratio": 1.046029989579457,
+     "rounds": 10
+    }
+   ]
+  },
+  {
+   "slowdown_pct": 15,
+   "verdicts": {
+    "regression": 10
+   },
+   "runs": [
+    {
+     "verdict": "regression",
+     "ratio": 1.147643561311466,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.14606558434083,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1477783182855337,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1532816966893507,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1550393759972675,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1494289821579609,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1476270950417722,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1461554334698254,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1493500345429863,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1546074786752623,
+     "rounds": 10
+    }
+   ]
+  },
+  {
+   "slowdown_pct": 20,
+   "verdicts": {
+    "regression": 10
+   },
+   "runs": [
+    {
+     "verdict": "regression",
+     "ratio": 1.2017365937946882,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2052194765704507,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2003921382886686,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2047919200379955,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2036487120449555,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.1981896163306356,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2014855224618588,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.204751409257244,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.2014966709059056,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.202707017200133,
+     "rounds": 10
+    }
+   ]
+  },
+  {
+   "slowdown_pct": 30,
+   "verdicts": {
+    "regression": 10
+   },
+   "runs": [
+    {
+     "verdict": "regression",
+     "ratio": 1.2986735448169482,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3044930251988462,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3016259500635963,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3062417358347955,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3081303486752993,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3043772724887555,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3029103916440075,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3069488739049573,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.31095077854515,
+     "rounds": 10
+    },
+    {
+     "verdict": "regression",
+     "ratio": 1.3073013125538129,
+     "rounds": 10
+    }
+   ]
+  }
+ ]
+}

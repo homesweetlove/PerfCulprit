@@ -1,0 +1,12 @@
+{
+ "id": "04-cache-removed",
+ "title": "Always read fresh rates",
+ "expected": "regression",
+ "metrics": [
+  "time"
+ ],
+ "causes": [
+  "shop/inventory.py::rates"
+ ],
+ "why": "The file is read and parsed for every item."
+}

@@ -1,0 +1,13 @@
+{
+ "id": "05-deepcopy-items",
+ "title": "Avoid sharing nested data",
+ "expected": "regression",
+ "metrics": [
+  "time",
+  "memory"
+ ],
+ "causes": [
+  "shop/inventory.py::Inventory.discounted"
+ ],
+ "why": "deepcopy clones nested lists and dicts for every item."
+}

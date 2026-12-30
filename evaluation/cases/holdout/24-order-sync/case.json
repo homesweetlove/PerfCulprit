@@ -1,0 +1,21 @@
+{
+  "id": "24-order-sync",
+  "title": "Order sync: back off between retries, retry more often and log failed attempts",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "The new sleep, the higher retry limit and the log call are only reached after a transport error, and no request of the workload fails.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.8098,
+      "peak_kib": 471.4,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 1.8243,
+      "peak_kib": 471.4,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

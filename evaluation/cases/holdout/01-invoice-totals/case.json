@@ -1,0 +1,30 @@
+{
+  "id": "01-invoice-totals",
+  "title": "Tidy the invoice module: explicit rounding for discounts, validation of tax codes, nicer docs",
+  "expected": "regression",
+  "metrics": [
+    "time"
+  ],
+  "causes": [
+    "billing/totals.py::net_cents"
+  ],
+  "why": "net_cents switched from integer arithmetic to Decimal conversion, division and quantize, and it is called twice for each invoice line with a discount.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 3.3103,
+      "peak_kib": 7.8,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 4.8465,
+      "peak_kib": 8.0,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 3.2724,
+      "peak_kib": 7.8,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

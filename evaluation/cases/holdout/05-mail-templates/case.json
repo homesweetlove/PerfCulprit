@@ -1,0 +1,31 @@
+{
+  "id": "05-mail-templates",
+  "title": "Mailer: simplify template cache keys and document the campaign runner",
+  "expected": "regression",
+  "metrics": [
+    "time",
+    "memory"
+  ],
+  "causes": [
+    "mailer/cache.py::cache_key"
+  ],
+  "why": "cache_key no longer reduces the locale to its language, so each regional spelling is a separate miss and the unchanged compile_template runs many times more often and every compiled copy stays in the cache of the campaign.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 4.2113,
+      "peak_kib": 296.6,
+      "leak_kib_per_call": 0.031
+    },
+    "head": {
+      "time_ms": 11.5089,
+      "peak_kib": 1070.3,
+      "leak_kib_per_call": 0.246
+    },
+    "head_with_causes_undone": {
+      "time_ms": 4.2046,
+      "peak_kib": 296.5,
+      "leak_kib_per_call": 0.219
+    }
+  }
+}

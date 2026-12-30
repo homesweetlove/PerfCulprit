@@ -1,0 +1,21 @@
+{
+  "id": "12-frame-codec",
+  "title": "Frame codec: raise the nesting limit, lower the read size and rename the limits",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "The limits changed, but no frame in use is nested deeper than the old limit or longer than the new read size, so the same work is done.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.996,
+      "peak_kib": 273.2,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 2.0088,
+      "peak_kib": 273.2,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "06-read-everything",
+ "title": "Close the file early",
+ "expected": "regression",
+ "metrics": [
+  "memory"
+ ],
+ "causes": [
+  "logs/reader.py::read"
+ ],
+ "why": "All lines are held twice instead of streamed."
+}

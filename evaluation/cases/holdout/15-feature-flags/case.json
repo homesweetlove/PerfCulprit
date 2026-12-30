@@ -1,0 +1,21 @@
+{
+  "id": "15-feature-flags",
+  "title": "Feature flags: drop the bounded rule cache in favour of a plain module dictionary",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "The new rule cache has no size limit, but its keys are the rule texts of the configuration, a small fixed set that is filled by the first call and then only read.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 1.8119,
+      "peak_kib": 0.9,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 1.8073,
+      "peak_kib": 0.7,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

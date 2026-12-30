@@ -1,0 +1,931 @@
+{
+ "split": "holdout",
+ "burners": 0,
+ "tool": "817d1dc703fba71f",
+ "environment": {
+  "platform": "Linux 6.18.44-fc-v5796 x86_64",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cores": 4,
+  "python": "3.13.18",
+  "run_queue_wait": true
+ },
+ "summary": {
+  "regressions": 16,
+  "detected": 16,
+  "metrics_exact": 15,
+  "cause_named": 16,
+  "cause_only_true": 14,
+  "harmless": 8,
+  "false_alarms": 0,
+  "inconclusive": 0,
+  "errors": 0,
+  "single_run_false_alarms": 4,
+  "single_run_pairs": 240
+ },
+ "cases": [
+  {
+   "id": "01-invoice-totals",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "billing/totals.py::net_cents"
+   ],
+   "causes": [
+    "billing/totals.py::net_cents"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.4364053593289021,
+   "null_ratio": 0.9813042253137679,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9658578529096815,
+    1.5636302294367688,
+    0.6241290275536084,
+    1.04167146447833,
+    0.9492445021929837,
+    0.9640925974047078,
+    1.014622022603881,
+    0.984550899886931,
+    0.9850171503156949,
+    0.974549267656846
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 27.6
+  },
+  {
+   "id": "02-access-rollup",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.0083843832181292,
+   "null_ratio": 1.0117927880728697,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9996203395702975,
+    1.0062146503523697,
+    1.0216933523781464,
+    1.0477655470184901,
+    0.9815400382412588,
+    1.0041386428207384,
+    0.9777434022442827,
+    1.134455452748582,
+    0.9923054905796946,
+    1.0821321984747432
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 22.3
+  },
+  {
+   "id": "03-route-planner",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "routes/search.py::shortest_path"
+   ],
+   "causes": [
+    "routes/search.py::shortest_path"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 7.1527820153673245,
+   "null_ratio": 0.9990599811281845,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.003885991030735,
+    0.998869404668087,
+    0.9587603602712318,
+    0.9948753017057375,
+    1.000991048068474,
+    0.9934310461819692,
+    1.0004837358539789,
+    1.0042599931405372,
+    1.7190452377905716,
+    0.9952848588113618
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 19.9
+  },
+  {
+   "id": "04-ledger-export",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "memory"
+   ],
+   "metrics": [
+    "memory"
+   ],
+   "expected_causes": [
+    "export/writer.py::encode_rows"
+   ],
+   "causes": [
+    "export/writer.py::encode_rows"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 0.9805590510220484,
+   "null_ratio": 1.0006739016855501,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9986525313407623,
+    0.9934926683157033,
+    0.9716174537790027,
+    0.9948001577601732,
+    1.0009560569658178,
+    1.0056419160116918,
+    1.0040103866956571,
+    1.0127337300729933,
+    1.0106540557047574,
+    1.0000198074911077
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 29.0
+  },
+  {
+   "id": "05-mail-templates",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time",
+    "memory"
+   ],
+   "metrics": [
+    "time",
+    "memory"
+   ],
+   "expected_causes": [
+    "mailer/cache.py::cache_key"
+   ],
+   "causes": [
+    "mailer/cache.py::cache_key",
+    "mailer/cache.py::<module>"
+   ],
+   "cause_hit": true,
+   "cause_exact": false,
+   "ratio": 2.7864891178922147,
+   "null_ratio": 0.9978810979326372,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9940199232671266,
+    0.9846289723680565,
+    1.0110809152744882,
+    1.0090027469440828,
+    0.9638886834786516,
+    0.9904440138845335,
+    1.004760243038892,
+    0.9878696159460265,
+    1.0149719194115638,
+    1.001367144405083
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 58.0
+  },
+  {
+   "id": "06-markdown-outline",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 0.9953599553259821,
+   "null_ratio": 0.9968887206943362,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9577766917051083,
+    0.9903562822887529,
+    0.980706301698861,
+    1.0085827228083828,
+    1.0087947781655384,
+    1.0029980240171865,
+    1.0041748179756775,
+    0.994147185614061,
+    0.9866854562761633,
+    1.0031128978564252
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 22.7
+  },
+  {
+   "id": "07-job-dispatcher",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "jobs/dispatcher.py::Dispatcher._await_batch"
+   ],
+   "causes": [
+    "jobs/dispatcher.py::Dispatcher._await_batch"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 5.382039078560629,
+   "null_ratio": 0.9997650383460002,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0243945243350938,
+    1.0209806877469014,
+    1.0010333274230294,
+    0.9773138076994764,
+    0.9867652659771333,
+    1.01078855005979,
+    1.007887517263114,
+    1.0063916788610534,
+    0.9860203192174856,
+    0.9849858339545848
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 21.9
+  },
+  {
+   "id": "08-session-registry",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "leak"
+   ],
+   "metrics": [
+    "leak"
+   ],
+   "expected_causes": [
+    "sessions/registry.py::SessionRegistry.close"
+   ],
+   "causes": [
+    "sessions/registry.py::SessionRegistry.close"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.0106397387995254,
+   "null_ratio": 1.003322836242678,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0285752677095492,
+    0.9869887622106472,
+    1.0044163636367633,
+    0.9951038098141989,
+    1.02392768125522,
+    0.9805604821982732,
+    0.9928321342537204,
+    0.9904867417801037,
+    1.0233438276096638,
+    1.014182116751336
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 98.7
+  },
+  {
+   "id": "09-shelf-picking",
+   "expected": "none",
+   "verdict": "improvement",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 0.050275577621999974,
+   "null_ratio": 0.9985907851909311,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9954617336107079,
+    0.9957221727322477,
+    0.99370627897518,
+    1.001590099543137,
+    0.9974619870371461,
+    0.9969596216877424,
+    0.9995091453141488,
+    1.0045563763778949,
+    1.0003141879303044,
+    1.0032285803833922
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 13.9
+  },
+  {
+   "id": "10-sensor-grid",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "spatial/grid.py::GridIndex.candidates"
+   ],
+   "causes": [
+    "spatial/grid.py::GridIndex.candidates"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.9732866175383823,
+   "null_ratio": 1.005090516358643,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.038194265391403,
+    0.9893843912522619,
+    1.0000228845384789,
+    1.030050163170209,
+    1.0016760230888921,
+    1.0038955787342148,
+    1.0062579270929253,
+    1.008502937930178,
+    1.0057641853033814,
+    1.0044598507166322
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 26.5
+  },
+  {
+   "id": "11-address-match",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "memory"
+   ],
+   "metrics": [
+    "memory"
+   ],
+   "expected_causes": [
+    "matching/distance.py::edit_distance"
+   ],
+   "causes": [
+    "matching/distance.py::edit_distance"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 1.0098514836254762,
+   "null_ratio": 0.9993211454684745,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9996125321038889,
+    0.996270579404987,
+    1.0020770970920196,
+    0.9966668050741772,
+    1.0025237642274452,
+    0.9945397810746179,
+    1.003323727325107,
+    1.0148662623729947,
+    0.9987933880049273,
+    0.8451186148023149
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 38.1
+  },
+  {
+   "id": "12-frame-codec",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.0058389267920327,
+   "null_ratio": 0.9969360239582516,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0009070731161094,
+    1.004499306026341,
+    1.0019459889554547,
+    1.0038190990220253,
+    0.9915175678962062,
+    0.9755660066282928,
+    0.9965842282105135,
+    1.00115618444516,
+    0.9895765815439184,
+    0.9857869183999004
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 19.5
+  },
+  {
+   "id": "13-sku-catalog",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "catalog/store.py::Catalog.lookup",
+    "catalog/skus.py::canonical_sku"
+   ],
+   "causes": [
+    "catalog/store.py::Catalog.lookup"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 3.349654070058968,
+   "null_ratio": 0.9959789163592695,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9990519818037819,
+    0.9637523559548589,
+    1.030438327860604,
+    0.9775906226041294,
+    1.0236835263369735,
+    0.9890214691617852,
+    0.9975991219320812,
+    0.9839089504049716,
+    1.0029968828974654,
+    1.0034517915291707
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 32.8
+  },
+  {
+   "id": "14-lift-simulation",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "simulation/events.py::EventQueue.push"
+   ],
+   "causes": [
+    "simulation/events.py::EventQueue.push"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 11.191137571131007,
+   "null_ratio": 1.0018957609822872,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0095876552408558,
+    1.0159862784990283,
+    1.0007363337938562,
+    1.0055246803674263,
+    0.9976065618447716,
+    0.9892059625917938,
+    0.9878494891657256,
+    1.0008723730508402,
+    1.002781398503228,
+    1.0038725152067376
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 19.7
+  },
+  {
+   "id": "15-feature-flags",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 0.9893247039219585,
+   "null_ratio": 0.9988765187935745,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0612082666925502,
+    1.008889002677918,
+    1.0163616140802212,
+    0.9399772266823472,
+    0.9827011924638285,
+    0.9904918030472575,
+    0.9955219776241667,
+    1.0035635738968547,
+    1.012416758887973,
+    0.9667599070092078
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 18.8
+  },
+  {
+   "id": "16-feed-collector",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "feeds/pipeline.py::fetch_all"
+   ],
+   "causes": [
+    "feeds/pipeline.py::fetch_all"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 5.235683590795407,
+   "null_ratio": 1.0070979937393572,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0062083376494715,
+    1.0149921657276673,
+    0.9915470201603759,
+    1.045529949272407,
+    0.9904062371835728,
+    1.0061349121476533,
+    1.012028034754947,
+    1.0107557512445224,
+    0.9996137330212652,
+    1.0078949651784193
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 49.2
+  },
+  {
+   "id": "17-sales-report",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "sales/summary.py::totals_by_product",
+    "sales/ranking.py::ranked"
+   ],
+   "causes": [
+    "sales/summary.py::totals_by_product",
+    "sales/ranking.py::ranked"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 4.906945587576621,
+   "null_ratio": 1.00076419828328,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0041598517368073,
+    0.997486363783413,
+    0.9942497127017738,
+    1.008869786918834,
+    1.0040777421421834,
+    0.9976450256079991,
+    1.0040896456722204,
+    1.0074374038107377,
+    0.9939927605629973,
+    0.9971600513501714
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 37.7
+  },
+  {
+   "id": "18-settings-merge",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 0.9976623324563643,
+   "null_ratio": 1.004887121973513,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9894192358828058,
+    0.9992033287446145,
+    0.9939943923378541,
+    1.0142393379338879,
+    1.0057599398352202,
+    1.004637084758653,
+    1.0116304366354036,
+    1.034808326951148,
+    1.01984214126284,
+    0.9896871722287601
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 21.1
+  },
+  {
+   "id": "19-archive-check",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "archive/settings.py::<module>"
+   ],
+   "causes": [
+    "archive/settings.py::<module>"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 4.206419713720861,
+   "null_ratio": 1.0028701452153288,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.2034206008065975,
+    1.002641407602346,
+    1.0269492467211139,
+    1.0121226033584176,
+    0.9819821377108421,
+    0.9999205594225575,
+    1.0013253097978183,
+    1.0072848965401833,
+    0.9940230221293652,
+    0.7028349718299803
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 19.8
+  },
+  {
+   "id": "20-telemetry-series",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "memory"
+   ],
+   "metrics": [
+    "memory"
+   ],
+   "expected_causes": [
+    "telemetry/series.py::load_series"
+   ],
+   "causes": [
+    "telemetry/series.py::load_series",
+    "telemetry/series.py::<module>"
+   ],
+   "cause_hit": true,
+   "cause_exact": false,
+   "ratio": 1.0394243960148084,
+   "null_ratio": 0.9992749080529499,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0001069849721753,
+    0.9873248882642798,
+    0.9994623757234808,
+    0.9949501413278818,
+    1.004210830596221,
+    0.998586274821341,
+    0.9996682397444692,
+    1.0033339995559754,
+    0.9974042057252807,
+    1.0004244598574288
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 26.7
+  },
+  {
+   "id": "21-parcel-outlines",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.0015150957695258,
+   "null_ratio": 0.9975036687516016,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0165557490594053,
+    1.0107011934732557,
+    0.9862002921347293,
+    0.9919683637777796,
+    0.9909744621893757,
+    1.0128611951221824,
+    0.9136635981274531,
+    1.0031064671843666,
+    0.9915228292082022,
+    0.9969059743508747
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 18.1
+  },
+  {
+   "id": "22-event-gaps",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "time"
+   ],
+   "metrics": [
+    "time"
+   ],
+   "expected_causes": [
+    "eventlog/stamps.py::parse_stamp"
+   ],
+   "causes": [
+    "eventlog/stamps.py::parse_stamp"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 2.491251093658622,
+   "null_ratio": 1.0024549929695652,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0734072333767732,
+    0.9641379177436457,
+    0.948556473126512,
+    1.0300553715352645,
+    0.9292436199340939,
+    1.0073037118685808,
+    1.072411670881071,
+    1.0063836530626504,
+    1.0054566328365617,
+    1.0025411643905386
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 21.8
+  },
+  {
+   "id": "23-status-tables",
+   "expected": "regression",
+   "verdict": "regression",
+   "flagged": true,
+   "expected_metrics": [
+    "leak"
+   ],
+   "metrics": [
+    "rss",
+    "leak"
+   ],
+   "expected_causes": [
+    "tables/table.py::Table.widths"
+   ],
+   "causes": [
+    "tables/table.py::Table.widths"
+   ],
+   "cause_hit": true,
+   "cause_exact": true,
+   "ratio": 0.9457177213842571,
+   "null_ratio": 0.997391138791228,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    0.9910538466818126,
+    0.9842314304521124,
+    0.995569255218766,
+    0.9977091424942455,
+    0.9923675138457382,
+    0.9939915902812512,
+    1.0098660059895528,
+    1.0116772759824881,
+    1.01454549274778,
+    0.994943919840394
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 130.9
+  },
+  {
+   "id": "24-order-sync",
+   "expected": "none",
+   "verdict": "no_change",
+   "flagged": false,
+   "expected_metrics": [],
+   "metrics": [],
+   "expected_causes": [],
+   "causes": [],
+   "cause_hit": false,
+   "cause_exact": false,
+   "ratio": 1.001119693118208,
+   "null_ratio": 0.9980703891847326,
+   "rounds": 10,
+   "rejected": 0,
+   "noisy": false,
+   "null_points": [
+    1.0052321022908879,
+    0.9935864916854588,
+    0.978254318903544,
+    1.0071399960460476,
+    1.006004722045668,
+    0.9908301160636933,
+    0.9767701108778345,
+    1.0023503949851638,
+    1.0190134770306805,
+    0.9905495734244244
+   ],
+   "error": null,
+   "repeat": 0,
+   "seconds": 20.4
+  }
+ ]
+}

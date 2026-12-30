@@ -1,0 +1,21 @@
+{
+  "id": "09-shelf-picking",
+  "title": "Warehouse picking: index stock by article before planning the pick list",
+  "expected": "none",
+  "metrics": [],
+  "causes": [],
+  "why": "The stock list is now indexed once per plan instead of being scanned for every order line, a real speed-up.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 8.8013,
+      "peak_kib": 71.2,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 0.4096,
+      "peak_kib": 95.2,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}

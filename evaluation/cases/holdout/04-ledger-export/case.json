@@ -1,0 +1,30 @@
+{
+  "id": "04-ledger-export",
+  "title": "Ledger export: fail before writing when an entry is invalid, and clean up the sinks",
+  "expected": "regression",
+  "metrics": [
+    "memory"
+  ],
+  "causes": [
+    "export/writer.py::encode_rows"
+  ],
+  "why": "encode_rows was a generator that handed each encoded row straight to the sink; it now builds the full list of encoded rows before the first one is written.",
+  "measured": {
+    "python": "3.13",
+    "base": {
+      "time_ms": 13.8967,
+      "peak_kib": 1.5,
+      "leak_kib_per_call": 0.003
+    },
+    "head": {
+      "time_ms": 13.4533,
+      "peak_kib": 1089.4,
+      "leak_kib_per_call": 0.003
+    },
+    "head_with_causes_undone": {
+      "time_ms": 13.9162,
+      "peak_kib": 1.5,
+      "leak_kib_per_call": 0.003
+    }
+  }
+}
