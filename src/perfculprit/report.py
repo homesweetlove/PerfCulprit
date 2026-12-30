@@ -9,11 +9,11 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from reghunt.gitrepo import WORKTREE
-from reghunt.redaction import mask_all
-from reghunt.texts import TEXTS
+from perfculprit.gitrepo import WORKTREE
+from perfculprit.redaction import mask_all
+from perfculprit.texts import TEXTS
 
-MARKER = "<!-- ai-code-regression-hunter -->"
+MARKER = "<!-- perfculprit -->"
 COMMENT_LIMIT = 60_000  # GitHub rejects comments above 65,536 characters
 Say = Callable[..., str]
 

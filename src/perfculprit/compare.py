@@ -10,9 +10,9 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
-from reghunt.config import Settings, Workload
-from reghunt.runner import Runner, Sample
-from reghunt.stats import Comparison, compare_paired, evidence_level, trimmed_mean
+from perfculprit.config import Settings, Workload
+from perfculprit.runner import Runner, Sample
+from perfculprit.stats import Comparison, compare_paired, evidence_level, trimmed_mean
 
 RSS_MIN_BYTES = 8 * 1024 * 1024
 SLOW_CALL_NS = 0.5e9

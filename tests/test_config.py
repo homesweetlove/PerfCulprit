@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from reghunt.config import load
-from reghunt.errors import ConfigError
+from perfculprit.config import load
+from perfculprit.errors import ConfigError
 
 
 def write(root: Path, text: str) -> Path:
-    (root / "reghunt.toml").write_text(text, encoding="utf-8")
+    (root / "perfculprit.toml").write_text(text, encoding="utf-8")
     return root
 
 
@@ -53,7 +53,7 @@ def test_full_configuration(tmp_path: Path) -> None:
         ('[[workload]]\ncommand = ["a"]\n[[workload]]\ncommand = ["a"]', "duplicate"),
         ("[wrokload]\n", "unknown table"),
         ("settings = 3", "use \\[settings\\]"),
-        ("not toml", "reghunt.toml"),
+        ("not toml", "perfculprit.toml"),
         ("", "no workloads"),
     ],
 )

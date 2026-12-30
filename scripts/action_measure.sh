@@ -3,7 +3,7 @@
 # action_finish.sh turns the recorded exit code into the job result.
 set -uo pipefail
 
-report_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/reghunt-report-XXXXXX")"
+report_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/perfculprit-report-XXXXXX")"
 python="${INPUT_PYTHON:-python3}"
 
 finish() { # exit code, verdict, has-report
@@ -38,7 +38,7 @@ fi
 [[ -n "${INPUT_FAIL_ON:-}" ]] && args+=(--fail-on "$INPUT_FAIL_ON")
 
 # -P keeps the checked-out repository off the tool's own import path.
-PYTHONPATH="$GITHUB_ACTION_PATH/src" "$python" -P -m reghunt "${args[@]}" >/dev/null
+PYTHONPATH="$GITHUB_ACTION_PATH/src" "$python" -P -m perfculprit "${args[@]}" >/dev/null
 code=$?
 if [[ -s "$report_dir/report.json" ]]; then
   # GitHub drops a job summary above 1 MiB

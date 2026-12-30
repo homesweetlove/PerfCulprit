@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-code-regression-hunter"
+name = "perfculprit"
 dynamic = ["version"]
 description = "Find performance regressions between Git revisions and prove which change caused them"
 readme = "README.md"
@@ -25,13 +25,13 @@ dependencies = []
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "PyYAML>=6"]
 
 [project.scripts]
-reghunt = "reghunt.cli:main"
+perfculprit = "perfculprit.cli:main"
 
 [project.urls]
-Repository = "https://github.com/homesweetlove/ai-code-regression-hunter"
+Repository = "https://github.com/homesweetlove/PerfCulprit"
 
 [tool.setuptools.dynamic]
-version = { attr = "reghunt.__version__" }
+version = { attr = "perfculprit.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -51,11 +51,11 @@ ignore = ["B905", "SIM102", "PTH103", "PTH118", "PTH120", "PTH123", "PTH208", "E
 
 [tool.ruff.lint.per-file-ignores]
 # These two run inside other interpreters and stay with plain os.path.
-"src/reghunt/worker.py" = ["PTH"]
-"src/reghunt/launcher.py" = ["PTH"]
+"src/perfculprit/worker.py" = ["PTH"]
+"src/perfculprit/launcher.py" = ["PTH"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src/reghunt"]
+files = ["src/perfculprit"]
 exclude = ["worker\\.py$"]

@@ -9,11 +9,11 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from reghunt.errors import ReghuntError
-from reghunt.report import MARKER
+from perfculprit.errors import PerfCulpritError
+from perfculprit.report import MARKER
 
 
-class GitHubError(ReghuntError):
+class GitHubError(PerfCulpritError):
     pass
 
 
@@ -25,7 +25,7 @@ def _call(method: str, path: str, token: str, body: Any = None) -> Any:
         data=None if body is None else json.dumps(body).encode(),
         headers={
             "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "ai-code-regression-hunter",
+            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "perfculprit",
             "Content-Type": "application/json",
         },
     )  # fmt: skip

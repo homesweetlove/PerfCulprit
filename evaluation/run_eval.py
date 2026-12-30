@@ -1,4 +1,4 @@
-"""Runs reghunt on cases with known answers and scores it.
+"""Runs perfculprit on cases with known answers and scores it.
 
     python evaluation/run_eval.py dev
     python evaluation/run_eval.py holdout
@@ -23,16 +23,16 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
-from reghunt.config import load  # noqa: E402
-from reghunt.gitrepo import Repo  # noqa: E402
-from reghunt.hunt import hunt  # noqa: E402
-from reghunt.report import render_json  # noqa: E402
+from perfculprit.config import load  # noqa: E402
+from perfculprit.gitrepo import Repo  # noqa: E402
+from perfculprit.hunt import hunt  # noqa: E402
+from perfculprit.report import render_json  # noqa: E402
 
 
 def fingerprint() -> str:
     """Identifies the tool version a result belongs to, also between releases."""
     digest = hashlib.sha256()
-    for path in sorted((HERE.parent / "src" / "reghunt").glob("*.py")):
+    for path in sorted((HERE.parent / "src" / "perfculprit").glob("*.py")):
         digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
     return digest.hexdigest()[:16]
 
@@ -50,7 +50,7 @@ def fill(root: Path, source: Path) -> None:
 
 
 def run_case(case: Path, identical: bool = False) -> tuple[dict[str, Any], float]:
-    with tempfile.TemporaryDirectory(prefix="reghunt-eval-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="perfculprit-eval-") as tmp:
         root = Path(tmp) / "repo"
         root.mkdir()
         git(root, "init", "-q")

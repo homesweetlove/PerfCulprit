@@ -14,14 +14,14 @@ from typing import Any
 import pytest
 from conftest import Project
 
-from reghunt.compare import contaminated, penalised_threshold, plan_memory
-from reghunt.config import Settings, Workload, load
-from reghunt.errors import WorkloadError
-from reghunt.gitrepo import WORKTREE, Repo
-from reghunt.html_report import render_html
-from reghunt.hunt import hunt
-from reghunt.report import render_markdown
-from reghunt.runner import Runner, Sample
+from perfculprit.compare import contaminated, penalised_threshold, plan_memory
+from perfculprit.config import Settings, Workload, load
+from perfculprit.errors import WorkloadError
+from perfculprit.gitrepo import WORKTREE, Repo
+from perfculprit.html_report import render_html
+from perfculprit.hunt import hunt
+from perfculprit.report import render_markdown
+from perfculprit.runner import Runner, Sample
 
 pytestmark = pytest.mark.slow
 FAST = "[settings]\nlooks = [8, 16]\nmin_batch_ms = 8\nverify_rounds = 6\ntime_threshold = 0.25\n"
@@ -71,7 +71,7 @@ FILES: dict[str, str | None] = {
     "app/__init__.py": "",
     "app/core.py": CORE,
     "benchmarks/bench_run.py": BENCH,
-    "reghunt.toml": FAST,
+    "perfculprit.toml": FAST,
 }
 QUADRATIC = (
     CORE.replace("    seen = set()\n", "").replace("not in seen", "not in out").replace("            seen.add(item)\n", "")
@@ -121,7 +121,7 @@ def test_peak_memory_and_leak(project: Project) -> None:
         "def run():\n    return squares(2500) + len(str(remember(1)))\n"
     )
     bench = "from app.m import run\n\n\ndef bench_m():\n    return run()\n"
-    base = project.commit(files={"app/__init__.py": "", "app/m.py": code, "bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"app/__init__.py": "", "app/m.py": code, "bench_m.py": bench, "perfculprit.toml": FAST})
     text = code.replace("sum(i * i for i in range(n))", "sum([i * i for i in range(n)])").replace(
         "    return n\n", "    CACHE[len(CACHE)] = bytes(9000)\n    return n\n"
     )
@@ -136,7 +136,7 @@ def test_peak_memory_and_leak(project: Project) -> None:
 def test_bounded_cache_is_not_a_leak(project: Project) -> None:
     code = "import functools\n\n\n{}def f(n):\n    return bytes(5000 + n)\n\n\nN = iter(range(10**9))\n\n\ndef run():\n    return len(f(next(N)))\n"
     bench = "from m import run\n\n\ndef bench_m():\n    return run()\n"
-    base = project.commit(files={"m.py": code.format(""), "bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"m.py": code.format(""), "bench_m.py": bench, "perfculprit.toml": FAST})
     head = project.commit(files={"m.py": code.format("@functools.lru_cache(maxsize=400)\n")})
     assert run(project, base, head)["workloads"][0]["memory"]["leak_verdict"] == "no_change"
 
@@ -147,7 +147,7 @@ def test_costs_of_separate_causes_add_up(project: Project) -> None:
         "def run():\n    return a() + b() + sum(range(20000))\n"
     )
     bench = "from m import run\n\n\ndef bench_m():\n    return run()\n"
-    base = project.commit(files={"m.py": code.format(10, 10), "bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"m.py": code.format(10, 10), "bench_m.py": bench, "perfculprit.toml": FAST})
     cause = run(project, base, project.commit(files={"m.py": code.format(80000, 60000)}))["workloads"][0]["causes"]["time"]
     assert [(c["units"][0]["label"], c["status"]) for c in cause["changes"]] == [("m.py::a", "confirmed"), ("m.py::b", "partial")]
     assert cause["changes"][0]["recovery"] == pytest.approx(0.57, abs=0.1) and cause["explained"] == pytest.approx(1, abs=0.15)
@@ -155,7 +155,7 @@ def test_costs_of_separate_causes_add_up(project: Project) -> None:
 
 def test_failed_memory_measurement_keeps_the_time_result(project: Project) -> None:
     bench = "import tracemalloc\n\n\ndef bench_m():\n    assert not tracemalloc.is_tracing()\n    return sum(range(20000))\n"
-    base = project.commit(files={"bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"bench_m.py": bench, "perfculprit.toml": FAST})
     report = run(project, base, project.commit(files={"README.md": "docs"}))
     (workload,) = report["workloads"]
     assert workload["time"]["ratio"] == pytest.approx(1, abs=0.2) and workload["memory"] is None
@@ -167,7 +167,7 @@ def test_failed_memory_measurement_keeps_the_time_result(project: Project) -> No
 def test_waiting_is_reported_as_blocking(project: Project) -> None:
     code = "import time\n\n\ndef poll():\n    time.sleep(0.001)\n\n\ndef run():\n    poll()\n    return sum(range(2000))\n"
     bench = "from m import run\n\n\nasync def bench_m():\n    return run()\n"
-    base = project.commit(files={"m.py": code, "bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"m.py": code, "bench_m.py": bench, "perfculprit.toml": FAST})
     report = run(project, base, project.commit(files={"m.py": code.replace("0.001", "0.004")}))
     assert report["workloads"][0]["time"]["kind"] == "blocking" and causes(report, "time") == ["m.py::poll"]
 
@@ -180,7 +180,7 @@ def test_compiled_language_through_commands(project: Project) -> None:
         'int main(void)\n{\n    printf("%ld\\n", helper(work(20000000)));\n    return 0;\n}\n'
     )
     config = FAST + 'setup = ["gcc", "-O1", "-o", "app", "a.c"]\n[[workload]]\nname = "app"\ncommand = ["./app"]\n'
-    base = project.commit(files={"a.c": code, "reghunt.toml": config, ".gitignore": "app\n"})
+    base = project.commit(files={"a.c": code, "perfculprit.toml": config, ".gitignore": "app\n"})
     slow = code.replace("return n + 1", "return 1 + n").replace("i < n;", "i < 2 * n;").replace("s += i;", "s += i / 2;")
     report = run(project, base, project.commit(files={"a.c": slow}))
     assert causes(report, "time") == ["a.c::long work(long n)"]
@@ -188,7 +188,7 @@ def test_compiled_language_through_commands(project: Project) -> None:
 
 def test_command_memory(project: Project) -> None:
     config = FAST + '[[workload]]\nname = "script"\ncommand = ["{python}", "job.py"]\n'
-    base = project.commit(files={"job.py": "x = bytearray(1_000_000)\n", "reghunt.toml": config})
+    base = project.commit(files={"job.py": "x = bytearray(1_000_000)\n", "perfculprit.toml": config})
     report = run(project, base, project.commit(files={"job.py": "x = bytearray(60_000_000)\n"}))
     (w,) = report["workloads"]
     assert "rss" in w["regressed"] and 50e6 < w["rss"]["head_bytes"] - w["rss"]["base_bytes"] < 70e6
@@ -259,7 +259,7 @@ def test_commands_run_the_snapshot_not_the_installed_copy(project: Project, tmp_
     base = project.commit(files={"src/tool/__init__.py": "", "src/tool/__main__.py": "print('one')\n"})
     head = project.commit(files={"src/tool/__main__.py": "import time\ntime.sleep(0.2)\n"})
     config = f"{FAST}\n[[workload]]\nname = 'cli'\ncommand = ['{{python}}', '-m', 'tool']\n"
-    project.write({"reghunt.toml": config})
+    project.write({"perfculprit.toml": config})
     report = run(project, base, head)
     assert report["verdict"] == "regression" and causes(report, "time") == ["src/tool/__main__.py::<module>"]
 
@@ -268,7 +268,7 @@ def test_import_changes_are_found_as_causes(project: Project) -> None:
     quick = "def parse(n):\n    return sum(range(n))\n"
     slow = "def parse(n):\n    return sum(sum(range(i % 9)) for i in range(n))\n"
     files: dict[str, str | None] = {
-        "app/__init__.py": "", "app/a.py": quick, "app/b.py": slow, "reghunt.toml": FAST,
+        "app/__init__.py": "", "app/a.py": quick, "app/b.py": slow, "perfculprit.toml": FAST,
         "app/m.py": "from app.a import parse\n\n\ndef run():\n    return parse(9000)\n",
         "bench_m.py": "from app.m import run\n\n\ndef bench_m():\n    return run()\n",
     }  # fmt: skip
@@ -280,7 +280,7 @@ def test_import_changes_are_found_as_causes(project: Project) -> None:
 def test_removed_cache_with_its_import(project: Project) -> None:
     code = "import math\nfrom functools import lru_cache\n\nX = 3\n\n\n@lru_cache\ndef f(n):\n    return sum(range(n))\n\n\ndef run():\n    return f(9000) + X\n"
     bench = "from m import run\n\n\ndef bench_m():\n    return run()\n"
-    base = project.commit(files={"m.py": code, "bench_m.py": bench, "reghunt.toml": FAST})
+    base = project.commit(files={"m.py": code, "bench_m.py": bench, "perfculprit.toml": FAST})
     head = project.commit(files={"m.py": code.replace("from functools import lru_cache\n", "").replace("@lru_cache\n", "")})
     report = run(project, base, head)
     assert sorted(causes(report, "time")) == ["m.py::<module>", "m.py::f"]
@@ -389,9 +389,9 @@ def test_drift_between_identical_copies_raises_the_bar() -> None:
 
 
 def test_worker_runs_without_the_package_installed(tmp_path: Path) -> None:
-    """The measured interpreter may be a project venv that knows nothing about reghunt."""
+    """The measured interpreter may be a project venv that knows nothing about perfculprit."""
     (tmp_path / "b.py").write_text("def bench_x(): pass\n")
-    worker = Path(sys.modules["reghunt"].__file__ or "").with_name("worker.py")
+    worker = Path(sys.modules["perfculprit"].__file__ or "").with_name("worker.py")
     request = {
         "mode": "measure", "root": str(tmp_path), "repo": "/nonexistent", "file": "b.py", "function": "bench_x",
         "pythonpath": ["."], "changed": [], "result": str(tmp_path / "r.json"), "loops": 5, "batches": 1, "warmup": True,

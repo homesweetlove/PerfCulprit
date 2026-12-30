@@ -11,8 +11,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
-from reghunt.gitrepo import Hunk
-from reghunt.pyindex import MODULE, IndexCache
+from perfculprit.gitrepo import Hunk
+from perfculprit.pyindex import MODULE, IndexCache
 
 Key = tuple[str, str]  # (path, function)
 DOCS = (".md", ".rst", ".adoc")

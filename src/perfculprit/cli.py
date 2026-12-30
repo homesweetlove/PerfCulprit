@@ -15,20 +15,20 @@ import traceback
 from dataclasses import replace
 from pathlib import Path
 
-from reghunt import __version__
-from reghunt.config import CONFIG_NAME, load
-from reghunt.errors import ConfigError, ReghuntError
-from reghunt.github import pull_request, upsert_comment
-from reghunt.gitrepo import WORKTREE, Repo
-from reghunt.html_report import render_html
-from reghunt.hunt import hunt
-from reghunt.report import render_comment, render_json, render_markdown
+from perfculprit import __version__
+from perfculprit.config import CONFIG_NAME, load
+from perfculprit.errors import ConfigError, PerfCulpritError
+from perfculprit.github import pull_request, upsert_comment
+from perfculprit.gitrepo import WORKTREE, Repo
+from perfculprit.html_report import render_html
+from perfculprit.hunt import hunt
+from perfculprit.report import render_comment, render_json, render_markdown
 
 # 3: a workload or the tool itself failed; never to be mistaken for a pass or a regression
 EXIT_OK, EXIT_REGRESSION, EXIT_USAGE, EXIT_MEASUREMENT = 0, 1, 2, 3
 
 CONFIG_TEMPLATE = """\
-# https://github.com/homesweetlove/ai-code-regression-hunter  (all keys: docs/configuration.md)
+# https://github.com/homesweetlove/PerfCulprit  (all keys: docs/configuration.md)
 [settings]
 time_threshold = 0.10     # 10 % slower counts as a regression
 memory_threshold = 0.10
@@ -47,7 +47,7 @@ lang = "ko"               # report language: ko or en
 """
 
 BENCH_TEMPLATE = '''\
-"""Benchmarks for reghunt.  Each bench_* function is one workload.
+"""Benchmarks for perfculprit.  Each bench_* function is one workload.
 
 Use inputs as large as in production: a slow algorithm looks harmless on ten items.
 """
@@ -65,7 +65,7 @@ def bench_example(data):
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="reghunt", description=__doc__ and "Find performance regressions between two Git revisions."
+        prog="perfculprit", description=__doc__ and "Find performance regressions between two Git revisions."
     )
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -143,7 +143,7 @@ def _compare(args: argparse.Namespace) -> int:
     if args.only:
         chosen = tuple(w for w in config.workloads if any(text in w.name for text in args.only))
         if not chosen:
-            raise ReghuntError("--only matches no workload; available: " + ", ".join(w.name for w in config.workloads))
+            raise PerfCulpritError("--only matches no workload; available: " + ", ".join(w.name for w in config.workloads))
         config = replace(config, workloads=chosen)
     started = time.monotonic()
 
@@ -177,13 +177,13 @@ def _comment(args: argparse.Namespace) -> int:
         print("no comment: not a pull request from this repository")
         return EXIT_OK
     if not token:
-        raise ReghuntError("GH_TOKEN is not set")
+        raise PerfCulpritError("GH_TOKEN is not set")
     try:
         report = json.loads(args.report.read_text(encoding="utf-8"))
         lang = args.lang or report["settings"]["lang"]
         body = render_comment(report, lang)
     except (OSError, ValueError, KeyError) as exc:
-        raise ReghuntError(f"{args.report}: not a reghunt report ({exc})") from exc
+        raise PerfCulpritError(f"{args.report}: not a perfculprit report ({exc})") from exc
     print(f"comment {upsert_comment(number, body, token)} on #{number}")
     return EXIT_OK
 
@@ -212,11 +212,11 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(errors="backslashreplace")
     try:
         return {"compare": _compare, "comment": _comment, "init": _init}[args.command](args)
-    except ReghuntError as exc:
-        _log(str(exc), "reghunt: ")
+    except PerfCulpritError as exc:
+        _log(str(exc), "perfculprit: ")
         return EXIT_USAGE
     except Exception:
-        _log(f"internal error\n{traceback.format_exc()}", "reghunt: ")
+        _log(f"internal error\n{traceback.format_exc()}", "perfculprit: ")
         return EXIT_MEASUREMENT
     except KeyboardInterrupt:
         return 130

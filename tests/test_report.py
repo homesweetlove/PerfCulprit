@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from reghunt.gitrepo import WORKTREE
-from reghunt.html_report import render_html
-from reghunt.report import (
+from perfculprit.gitrepo import WORKTREE
+from perfculprit.html_report import render_html
+from perfculprit.report import (
     COMMENT_LIMIT,
     MARKER,
     change,
@@ -21,7 +21,7 @@ from reghunt.report import (
     size,
     speaker,
 )
-from reghunt.texts import EN, KO
+from perfculprit.texts import EN, KO
 
 TIME = {
     "verdict": "regression", "ratio": 2.5, "ci": [2.4, 2.6], "confidence_level": 0.983, "rounds": 10, "rejected_rounds": 1,

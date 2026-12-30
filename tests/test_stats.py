@@ -5,8 +5,8 @@ import random
 
 import pytest
 
-from reghunt.compare import penalised_threshold
-from reghunt.stats import compare_paired, decide, evidence_level, t_quantile, trimmed_interval, trimmed_mean
+from perfculprit.compare import penalised_threshold
+from perfculprit.stats import compare_paired, decide, evidence_level, t_quantile, trimmed_interval, trimmed_mean
 
 
 # Critical values from standard t tables.

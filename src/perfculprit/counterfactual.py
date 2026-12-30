@@ -9,13 +9,13 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from reghunt.attribution import Unit
-from reghunt.compare import MemoryResult, Plan, contaminated, measure_round, memory_samples
-from reghunt.config import Settings, Workload
-from reghunt.errors import WorkloadError
-from reghunt.gitrepo import revert_hunks
-from reghunt.runner import Runner, Sample
-from reghunt.stats import trimmed_interval, trimmed_mean
+from perfculprit.attribution import Unit
+from perfculprit.compare import MemoryResult, Plan, contaminated, measure_round, memory_samples
+from perfculprit.config import Settings, Workload
+from perfculprit.errors import WorkloadError
+from perfculprit.gitrepo import revert_hunks
+from perfculprit.runner import Runner, Sample
+from perfculprit.stats import trimmed_interval, trimmed_mean
 
 CONFIRMED = 0.5  # share of the regression that has to disappear
 PARTIAL = 0.2

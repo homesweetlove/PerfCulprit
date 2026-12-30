@@ -1,14 +1,14 @@
-class ReghuntError(Exception):
+class PerfCulpritError(Exception):
     """A problem the user can act on.  The CLI prints the message without a traceback."""
 
 
-class ConfigError(ReghuntError):
+class ConfigError(PerfCulpritError):
     pass
 
 
-class GitError(ReghuntError):
+class GitError(PerfCulpritError):
     pass
 
 
-class WorkloadError(ReghuntError):
+class WorkloadError(PerfCulpritError):
     """The measured code failed, timed out or produced no result."""

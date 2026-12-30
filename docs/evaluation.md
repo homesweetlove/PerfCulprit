@@ -1,6 +1,6 @@
 # 평가
 
-0.1.0 개발판을 측정한 결과입니다. 원자료는 [evaluation/results](../evaluation/results)에 있고, 각 파일의 `tool` 값은 측정에 쓴 소스의 지문입니다. 정답이 있는 평가는 모두 지문 `817d1dc703fba71f`에서 실행했습니다.
+0.1.0 개발판을 측정한 결과입니다. 원자료는 [evaluation/results](../evaluation/results)에 있고, 각 파일의 `tool` 값은 측정에 쓴 소스의 지문입니다. 정답이 있는 평가는 모두 지문 `817d1dc703fba71f`에서 실행했습니다. 그 뒤 도구 이름을 `reghunt`에서 `perfculprit`으로 바꿔 지금 소스의 지문은 다릅니다. 측정과 판정 코드는 바뀌지 않았습니다.
 
 환경: Linux x86-64, 가상 CPU 4개, Python 3.13.18. 공유 가상 머신이므로 완전히 조용한 환경은 아닙니다.
 
@@ -77,7 +77,7 @@
 
 ## 확인하지 않은 것
 
-- 실제 GitHub Actions 러너. Action의 셸 단계와 댓글 API 호출은 가짜 API 서버를 상대로 시험했고, 워크플로 문법은 actionlint로 검사했습니다.
+- 실제 PR에 남기는 댓글. 가짜 API 서버를 상대로만 시험했습니다. 실제 GitHub Actions 러너에서 예제 저장소의 회귀를 찾고 작업을 실패시키는 것은 [CI](../.github/workflows/ci.yml)에서 확인했습니다.
 - macOS, Windows, ARM
 - 평가 사례는 모두 Python입니다. 다른 언어의 프로그램은 명령 측정으로 잴 수 있지만 원인 추적의 정확도는 평가하지 않았습니다.
 - 규모가 큰 실제 PR에서의 원인 추적 정확도

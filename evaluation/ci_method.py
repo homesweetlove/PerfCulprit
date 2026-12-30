@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from reghunt.stats import bootstrap_estimates, decide, trimmed_interval, trimmed_mean  # noqa: E402
+from perfculprit.stats import bootstrap_estimates, decide, trimmed_interval, trimmed_mean  # noqa: E402
 
 TRIALS = 1500
 ALPHA = 0.05 / 3

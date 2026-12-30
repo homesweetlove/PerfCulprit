@@ -12,16 +12,16 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from reghunt import __version__
-from reghunt.attribution import Key, Profile, Unit, build_units, fold_profile, rank
-from reghunt.compare import LEAK_STEPS, MemoryResult, TimeResult, compare_memory, compare_time, rss_regressed
-from reghunt.config import Config, Workload
-from reghunt.counterfactual import Lab, Outcome, Trial
-from reghunt.errors import ReghuntError, WorkloadError
-from reghunt.gitrepo import WORKTREE, Commit, Repo, contained, replace_entry
-from reghunt.patterns import explain
-from reghunt.pyindex import IndexCache
-from reghunt.runner import Runner
+from perfculprit import __version__
+from perfculprit.attribution import Key, Profile, Unit, build_units, fold_profile, rank
+from perfculprit.compare import LEAK_STEPS, MemoryResult, TimeResult, compare_memory, compare_time, rss_regressed
+from perfculprit.config import Config, Workload
+from perfculprit.counterfactual import Lab, Outcome, Trial
+from perfculprit.errors import PerfCulpritError, WorkloadError
+from perfculprit.gitrepo import WORKTREE, Commit, Repo, contained, replace_entry
+from perfculprit.patterns import explain
+from perfculprit.pyindex import IndexCache
+from perfculprit.runner import Runner
 
 Progress = Callable[[str], None]
 MAX_CODE_LINES = 24
@@ -89,9 +89,9 @@ def hunt(
     """Compare two revisions and return the report as plain data (see docs/report-schema.md)."""
     base_rev, head_rev = repo.resolve(base), repo.resolve(head)
     if base_rev == WORKTREE:
-        raise ReghuntError("the working tree can only be the head side")
+        raise PerfCulpritError("the working tree can only be the head side")
     runner = Runner(config.settings, repo.root)
-    with tempfile.TemporaryDirectory(prefix="reghunt-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="perfculprit-") as tmp:
         root = Path(tmp).resolve()
         scene = Scene(
             repo, config, runner, base_rev, head_rev,
@@ -110,7 +110,7 @@ def hunt(
         results = [_workload(scene, w, hunks, progress, explain_causes) for w in config.workloads]
     return {
         "schema": 1,
-        "tool": {"name": "ai-code-regression-hunter", "version": __version__},
+        "tool": {"name": "perfculprit", "version": __version__},
         "base": base_rev,
         "head": head_rev,
         "verdict": overall([r["verdict"] for r in results]),

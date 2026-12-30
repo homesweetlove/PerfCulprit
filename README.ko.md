@@ -1,11 +1,11 @@
-# AI Code Regression Hunter
+# PerfCulprit
 
 [English](README.md) · [설정](docs/configuration.md) · [설계](docs/design.md) · [평가 결과](docs/evaluation.md) · [예시 보고서](docs/example-report.html)
 
 커밋 전후의 성능을 측정해 회귀를 찾고, **어느 변경 때문인지 되돌려 재 보고 확인**하는 도구입니다. 기능 테스트를 모두 통과한 변경도 느려질 수 있습니다. AI로 코드를 빠르게 바꿀수록 그런 변경을 눈으로 가려내기 어렵습니다.
 
 ```text
-$ reghunt compare
+$ perfculprit compare
 
 ## 성능 회귀 1건
 
@@ -42,8 +42,8 @@ $ reghunt compare
 Linux, Python 3.11 이상, Git이 필요합니다. 다른 의존성은 없습니다. 아직 PyPI에는 없으므로 저장소에서 설치합니다.
 
 ```bash
-git clone https://github.com/homesweetlove/ai-code-regression-hunter
-pip install ./ai-code-regression-hunter
+git clone https://github.com/homesweetlove/PerfCulprit
+pip install ./PerfCulprit
 ```
 
 ## 직접 해 보기
@@ -51,14 +51,14 @@ pip install ./ai-code-regression-hunter
 회귀가 하나 섞인 작은 저장소를 만들어 측정합니다. 30초쯤 걸립니다.
 
 ```bash
-ai-code-regression-hunter/examples/make_demo.sh demo
+PerfCulprit/examples/make_demo.sh demo
 cd demo
-reghunt compare --html report.html
+perfculprit compare --html report.html
 ```
 
 ## 내 프로젝트에 쓰기
 
-1. 벤치마크를 만듭니다. `bench_*.py` 파일의 `bench_*` 함수를 자동으로 찾습니다. `reghunt init`이 예제를 만들어 줍니다.
+1. 벤치마크를 만듭니다. `bench_*.py` 파일의 `bench_*` 함수를 자동으로 찾습니다. `perfculprit init`이 예제를 만들어 줍니다.
 
    ```python
    # benchmarks/bench_search.py
@@ -74,22 +74,22 @@ reghunt compare --html report.html
 2. 커밋하고 비교합니다.
 
    ```bash
-   reghunt compare                 # 직전 커밋과 비교. 수정 중인 파일이 있으면 HEAD와 비교
-   reghunt compare --base main     # main에서 갈라진 뒤의 변경 전체
+   perfculprit compare                 # 직전 커밋과 비교. 수정 중인 파일이 있으면 HEAD와 비교
+   perfculprit compare --base main     # main에서 갈라진 뒤의 변경 전체
    ```
 
 종료 코드는 0(회귀 없음), 1(회귀), 2(사용법 오류), 3(측정 실패)입니다. 명령 측정, 기준값, 제한 시간은 [설정 문서](docs/configuration.md)에 있습니다.
 
 ## GitHub Actions
 
-[examples/reghunt-workflow.yml](examples/reghunt-workflow.yml)을 `.github/workflows/performance.yml`로 복사하세요. 핵심은 다음과 같습니다.
+[examples/perfculprit-workflow.yml](examples/perfculprit-workflow.yml)을 `.github/workflows/performance.yml`로 복사하세요. 핵심은 다음과 같습니다.
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
   with:
     fetch-depth: 0              # 변경 전 커밋이 필요합니다
     persist-credentials: false
-- uses: homesweetlove/ai-code-regression-hunter@main  # 실제로는 커밋 해시로 고정하세요
+- uses: homesweetlove/PerfCulprit@main  # 실제로는 커밋 해시로 고정하세요
   with:
     pr-comment: "true"
 ```

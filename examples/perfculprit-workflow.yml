@@ -8,7 +8,7 @@ concurrency:
   group: performance-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  reghunt:
+  perfculprit:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -21,14 +21,14 @@ jobs:
           python-version: "3.13"
       # 벤치마크에 필요한 의존성을 설치하세요. 프로젝트 자체는 스냅샷에서 불러오므로 설치하지 않아도 됩니다.
       # - run: pip install -r requirements.txt
-      - uses: homesweetlove/ai-code-regression-hunter@main  # 실제로는 커밋 해시로 고정하세요.
-        id: reghunt
+      - uses: homesweetlove/PerfCulprit@main  # 실제로는 커밋 해시로 고정하세요.
+        id: perfculprit
         with:
           pr-comment: "true"
           # fail-on: none   # 처음에는 실패시키지 않고 보고만 받아도 됩니다.
-      - if: always() && steps.reghunt.outputs.report-dir != ''
+      - if: always() && steps.perfculprit.outputs.report-dir != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: performance-report
-          path: ${{ steps.reghunt.outputs.report-dir }}
+          path: ${{ steps.perfculprit.outputs.report-dir }}
           retention-days: 14

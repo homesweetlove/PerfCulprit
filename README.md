@@ -1,11 +1,11 @@
-# AI Code Regression Hunter
+# PerfCulprit
 
 [한국어](README.ko.md) · [Configuration (Korean)](docs/configuration.md) · [Design (Korean)](docs/design.md) · [Evaluation (Korean)](docs/evaluation.md) · [Example report](docs/example-report.html)
 
 Measures your code before and after a change, finds performance regressions, and **proves which change caused them by reverting it and measuring again**. A change can pass every functional test and still be slower, and the faster you change code with AI, the harder that is to spot by eye.
 
 ```text
-$ reghunt compare --lang en
+$ perfculprit compare --lang en
 
 ## 1 performance regression(s)
 
@@ -42,8 +42,8 @@ When the numbers do not settle it, the verdict is **inconclusive**, not a pass.
 Needs Linux, Python 3.11 or newer and Git. There are no other dependencies. It is not on PyPI yet, so install it from the repository.
 
 ```bash
-git clone https://github.com/homesweetlove/ai-code-regression-hunter
-pip install ./ai-code-regression-hunter
+git clone https://github.com/homesweetlove/PerfCulprit
+pip install ./PerfCulprit
 ```
 
 ## Try it
@@ -51,14 +51,14 @@ pip install ./ai-code-regression-hunter
 Creates a small repository with one planted regression and measures it. Takes about 30 seconds.
 
 ```bash
-ai-code-regression-hunter/examples/make_demo.sh demo
+PerfCulprit/examples/make_demo.sh demo
 cd demo
-reghunt compare --lang en --html report.html
+perfculprit compare --lang en --html report.html
 ```
 
 ## Use it on your project
 
-1. Write a benchmark. Every `bench_*` function in a `bench_*.py` file is found automatically. `reghunt init` creates an example.
+1. Write a benchmark. Every `bench_*` function in a `bench_*.py` file is found automatically. `perfculprit init` creates an example.
 
    ```python
    # benchmarks/bench_search.py
@@ -74,22 +74,22 @@ reghunt compare --lang en --html report.html
 2. Commit it and compare.
 
    ```bash
-   reghunt compare                 # against the previous commit, or against HEAD if tracked files have changes
-   reghunt compare --base main     # everything since the branch left main
+   perfculprit compare                 # against the previous commit, or against HEAD if tracked files have changes
+   perfculprit compare --base main     # everything since the branch left main
    ```
 
-Exit codes: 0 no regression, 1 regression, 2 usage error, 3 measurement failed. Commands, thresholds and time limits are described in the [configuration reference](docs/configuration.md). Reports are in Korean unless you set `lang = "en"` in `reghunt.toml` or pass `--lang en`.
+Exit codes: 0 no regression, 1 regression, 2 usage error, 3 measurement failed. Commands, thresholds and time limits are described in the [configuration reference](docs/configuration.md). Reports are in Korean unless you set `lang = "en"` in `perfculprit.toml` or pass `--lang en`.
 
 ## GitHub Actions
 
-Copy [examples/reghunt-workflow.yml](examples/reghunt-workflow.yml) to `.github/workflows/performance.yml`. The important part:
+Copy [examples/perfculprit-workflow.yml](examples/perfculprit-workflow.yml) to `.github/workflows/performance.yml`. The important part:
 
 ```yaml
 - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
   with:
     fetch-depth: 0              # the earlier commit is needed
     persist-credentials: false
-- uses: homesweetlove/ai-code-regression-hunter@main  # pin a commit hash in real use
+- uses: homesweetlove/PerfCulprit@main  # pin a commit hash in real use
   with:
     pr-comment: "true"
     lang: en

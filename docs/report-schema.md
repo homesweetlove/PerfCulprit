@@ -1,6 +1,6 @@
 # JSON 보고서
 
-`reghunt compare --json report.json`의 형식입니다. `schema`는 `1`이며, 기존 필드의 뜻이 바뀌면 올립니다. 필드는 추가될 수 있습니다. 계산할 수 없는 값은 `null`입니다. 시간 단위는 나노초, 메모리 단위는 바이트입니다.
+`perfculprit compare --json report.json`의 형식입니다. `schema`는 `1`이며, 기존 필드의 뜻이 바뀌면 올립니다. 필드는 추가될 수 있습니다. 계산할 수 없는 값은 `null`입니다. 시간 단위는 나노초, 메모리 단위는 바이트입니다.
 
 ## 최상위
 

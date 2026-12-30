@@ -6,9 +6,9 @@ import math
 from html import escape
 from typing import Any
 
-from reghunt.gitrepo import WORKTREE
-from reghunt.redaction import mask_all
-from reghunt.report import Say, by_urgency, cause_lines, cells, change, code, duration, headline, scope_line, speaker, title
+from perfculprit.gitrepo import WORKTREE
+from perfculprit.redaction import mask_all
+from perfculprit.report import Say, by_urgency, cause_lines, cells, change, code, duration, headline, scope_line, speaker, title
 
 CSS = """
 :root{color-scheme:light;--page:#fff;--band:#f6f6f6;--ink:#191919;--ink-2:#5f5f5f;--rule:#e2e2e2;--after:#257de0;--same:#8a8a8a;

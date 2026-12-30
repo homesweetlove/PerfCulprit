@@ -1,6 +1,6 @@
 import sys
 
-from reghunt.cli import main
+from perfculprit.cli import main
 
 if __name__ == "__main__":
     sys.exit(main())

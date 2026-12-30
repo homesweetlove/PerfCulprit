@@ -15,8 +15,8 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from reghunt.errors import GitError, WorkloadError
-from reghunt.provenance import declared_tool
+from perfculprit.errors import GitError, WorkloadError
+from perfculprit.provenance import declared_tool
 
 WORKTREE = "WORKTREE"
 # Personal Git settings must not change what is measured or how its output is parsed.
@@ -110,7 +110,7 @@ class Repo:
 
     def snapshot(self, revision: str, target: Path) -> None:
         target.mkdir(parents=True)
-        with tempfile.TemporaryDirectory(prefix="reghunt-index-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="perfculprit-index-") as tmp:
             env = self._private_index(tmp, revision)
             self.run("checkout-index", "--all", "--force", f"--prefix={target}{os.sep}", env=env)
 
@@ -136,7 +136,7 @@ class Repo:
     def hunks(self, base: str, head: str) -> list[Hunk]:
         if head != WORKTREE:
             return self._whole_if_filtered(parse_diff(self.run("diff", *_DIFF, base, head, "--")))
-        with tempfile.TemporaryDirectory(prefix="reghunt-index-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="perfculprit-index-") as tmp:
             env = self._private_index(tmp, WORKTREE)
             return self._whole_if_filtered(parse_diff(self.run("diff", "--cached", *_DIFF, base, "--", env=env)))
 

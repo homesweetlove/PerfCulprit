@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from conftest import Project
 
-from reghunt.attribution import Unit, build_units, fold_profile, rank
-from reghunt.gitrepo import Repo
-from reghunt.patterns import explain
-from reghunt.pyindex import IndexCache, SourceIndex
+from perfculprit.attribution import Unit, build_units, fold_profile, rank
+from perfculprit.gitrepo import Repo
+from perfculprit.patterns import explain
+from perfculprit.pyindex import IndexCache, SourceIndex
 
 BASE = '''\
 import re

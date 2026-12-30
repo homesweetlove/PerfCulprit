@@ -1,4 +1,4 @@
-"""Configuration: ``reghunt.toml`` or automatic discovery of ``bench_*.py`` files."""
+"""Configuration: ``perfculprit.toml`` or automatic discovery of ``bench_*.py`` files."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from reghunt.errors import ConfigError
+from perfculprit.errors import ConfigError
 
-CONFIG_NAME = "reghunt.toml"
+CONFIG_NAME = "perfculprit.toml"
 SKIP_DIRS = {"venv", "node_modules", "build", "dist", "site-packages"}
 
 
@@ -196,6 +196,6 @@ def load(root: Path, path: Path | None = None, benchmarks: Callable[[], Iterable
     if not workloads:
         raise ConfigError(
             "no workloads: add functions named bench_* to a file named bench_*.py, "
-            f"or list them in {CONFIG_NAME} (run 'reghunt init' for a template)"
+            f"or list them in {CONFIG_NAME} (run 'perfculprit init' for a template)"
         )
     return Config(settings, workloads, str(path.name) if raw else "discovery")

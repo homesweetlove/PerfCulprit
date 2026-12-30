@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Creates a small repository whose last commit makes one function slow, among harmless edits.
-#   examples/make_demo.sh demo && cd demo && reghunt compare
+#   examples/make_demo.sh demo && cd demo && perfculprit compare
 set -euo pipefail
 
 target="${1:?usage: make_demo.sh NEW_DIRECTORY}"
@@ -67,4 +67,4 @@ PY
 commit "Simplify order helpers
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
-echo "created $target; run 'reghunt compare' in it"
+echo "created $target; run 'perfculprit compare' in it"

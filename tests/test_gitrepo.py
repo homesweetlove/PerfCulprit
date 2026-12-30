@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from conftest import Project
 
-from reghunt.errors import GitError, WorkloadError
-from reghunt.gitrepo import WORKTREE, Repo, contained, parse_diff, revert_hunks
+from perfculprit.errors import GitError, WorkloadError
+from perfculprit.gitrepo import WORKTREE, Repo, contained, parse_diff, revert_hunks
 
 
 def state(project: Project) -> tuple[str, str, bytes, set[str]]:

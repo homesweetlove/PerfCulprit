@@ -1,4 +1,4 @@
-name: AI Code Regression Hunter
+name: PerfCulprit
 description: Compare performance before and after a pull request, and prove which change made it slower
 branding:
   icon: trending-down
@@ -8,7 +8,7 @@ inputs:
     description: Revision before the change. Default is the pull request base, or the parent commit.
     default: ''
   config:
-    description: Configuration file. Default is reghunt.toml, or automatic discovery of bench_*.py.
+    description: Configuration file. Default is perfculprit.toml, or automatic discovery of bench_*.py.
     default: ''
   python:
     description: Python 3.11 or newer with the project's dependencies installed

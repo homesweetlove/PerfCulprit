@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from reghunt.config import Settings, Workload
-from reghunt.errors import WorkloadError
-from reghunt.redaction import mask
+from perfculprit.config import Settings, Workload
+from perfculprit.errors import WorkloadError
+from perfculprit.redaction import mask
 
 HERE = Path(__file__).resolve().parent
 # Tokens and keys in the caller's environment are not handed to measured code.
@@ -89,7 +89,7 @@ class Runner:
                 raise WorkloadError(f"setup command failed with exit code {code}\n{output}")
 
     def worker(self, mode: str, workload: Workload, root: Path, *, seed: int = 0, **options: Any) -> dict[str, Any]:
-        with tempfile.TemporaryDirectory(prefix="reghunt-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="perfculprit-") as tmp:
             result = Path(tmp) / "result.json"
             request = {
                 "mode": mode, "root": str(root), "repo": str(self.repo_root), "file": workload.file,
@@ -106,7 +106,7 @@ class Runner:
             raise WorkloadError(
                 "the workload imported an installed copy of project code instead of the measured snapshot: "
                 + ", ".join(data["foreign_modules"][:5])
-                + ". Add the package directory to 'pythonpath' in reghunt.toml."
+                + ". Add the package directory to 'pythonpath' in perfculprit.toml."
             )
         return data
 
@@ -117,7 +117,7 @@ class Runner:
             data = self.worker("measure", workload, root, seed=seed, loops=loops, **options)
             return Sample(data["wall_ns"], data["cpu_ns"], data["wait_share"], data["rss_bytes"])
         assert workload.command is not None
-        with tempfile.TemporaryDirectory(prefix="reghunt-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="perfculprit-") as tmp:
             result = Path(tmp) / "result.json"
             command = [self.python if c == "{python}" else c for c in workload.command]
             launcher = [sys.executable, "-I", "-S", str(HERE / "launcher.py"), str(result), *command]

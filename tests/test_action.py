@@ -30,7 +30,7 @@ class GitHub(HTTPServer):
     def __init__(self) -> None:
         super().__init__(("127.0.0.1", 0), Handler)
         self.comments: list[dict[str, Any]] = [
-            {"id": 1, "user": {"type": "User"}, "body": "<!-- ai-code-regression-hunter --> pasted by a person"}
+            {"id": 1, "user": {"type": "User"}, "body": "<!-- perfculprit --> pasted by a person"}
         ]
         self.log: list[tuple[str, str, str | None]] = []
         self.status = 200
@@ -160,7 +160,7 @@ class Job:
 def pull_request(project: Project, head: str, leak_to: Path | None = None) -> None:
     dump = f"import os; open({str(leak_to)!r}, 'a').write(repr(dict(os.environ)))\n" if leak_to else ""
     bench = f"{dump}from lib import f\n\n\ndef bench_f():\n    f(20000)\n"
-    project.commit(files={"lib.py": FAST, "bench_f.py": bench, "reghunt.toml": CONFIG, "notes.txt": "a\n"})
+    project.commit(files={"lib.py": FAST, "bench_f.py": bench, "perfculprit.toml": CONFIG, "notes.txt": "a\n"})
     project.git("checkout", "-q", "-b", "feature")
     project.commit("Rewrite f\n\nCo-Authored-By: Claude <noreply@anthropic.com>", {"lib.py": head})
     project.git("checkout", "-q", "main")

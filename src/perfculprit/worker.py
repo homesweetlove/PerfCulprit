@@ -1,7 +1,7 @@
 """Runs inside the measured interpreter: one process per sample, standard library only.
 
 Reads a JSON request on stdin and writes a JSON result to the path named in the request, so the
-workload may print whatever it likes.  This file must not import anything from ``reghunt``: it is
+workload may print whatever it likes.  This file must not import anything from ``perfculprit``: it is
 started with the project's interpreter, where the package need not be installed.
 """
 
@@ -9,7 +9,7 @@ import sys
 
 # The interpreter puts this file's directory first on sys.path; names like ``config`` or ``report``
 # there would shadow the project's own modules.
-if sys.path and sys.path[0].replace("\\", "/").rstrip("/").endswith("/reghunt"):
+if sys.path and sys.path[0].replace("\\", "/").rstrip("/").endswith("/perfculprit"):
     del sys.path[0]
 
 import asyncio
@@ -71,9 +71,9 @@ def load(request):
     sys.path[:0] = [*paths, os.path.dirname(path)]
     os.environ["PYTHONPATH"] = os.pathsep.join(paths)
     os.chdir(root)
-    spec = importlib.util.spec_from_file_location("reghunt_workload", path)
+    spec = importlib.util.spec_from_file_location("perfculprit_workload", path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules["reghunt_workload"] = module
+    sys.modules["perfculprit_workload"] = module
     spec.loader.exec_module(module)
     name = request["function"]
     function = getattr(module, name)

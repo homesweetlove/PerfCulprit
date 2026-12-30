@@ -16,9 +16,9 @@ from pathlib import Path
 
 from run_eval import HERE, fingerprint
 
-from reghunt.compare import compare_time
-from reghunt.config import Settings, Workload
-from reghunt.runner import Runner
+from perfculprit.compare import compare_time
+from perfculprit.config import Settings, Workload
+from perfculprit.runner import Runner
 
 STEPS = 2000
 CODE = "def work():\n    total = 0\n    for i in range({n}):\n        total += (i * 7) % 13\n    return total\n"
@@ -26,7 +26,7 @@ BENCH = "from work import work\n\n\ndef bench_work():\n    return work()\n"
 
 
 def measure(slowdown_pct: int) -> dict[str, object]:
-    with tempfile.TemporaryDirectory(prefix="reghunt-sens-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="perfculprit-sens-") as tmp:
         arms = {name: Path(tmp) / name for name in ("base", "null", "head")}
         for name, folder in arms.items():
             folder.mkdir()

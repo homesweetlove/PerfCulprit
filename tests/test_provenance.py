@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from reghunt.provenance import declared_tool
-from reghunt.redaction import mask
+from perfculprit.provenance import declared_tool
+from perfculprit.redaction import mask
 
 DEV = "Dev <dev@example.com>"
 
