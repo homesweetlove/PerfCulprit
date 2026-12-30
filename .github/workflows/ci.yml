@@ -42,6 +42,8 @@ jobs:
       - uses: ./tool
         id: hunt
         continue-on-error: true
+        with:
+          base: HEAD~1  # the default in a pull request is its base commit, which the example lacks
       - name: Check the result
         env:
           OUTCOME: ${{ steps.hunt.outcome }}
