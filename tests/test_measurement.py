@@ -33,7 +33,9 @@ def run(project: Project, base: str, head: str) -> dict[str, Any]:
 
 
 def causes(report: dict[str, Any], metric: str, index: int = 0) -> list[str]:
-    cause = report["workloads"][index]["causes"][metric]
+    workload = report["workloads"][index]
+    assert metric in workload.get("causes", {}), {k: workload.get(k) for k in ("verdict", "error", "time", "rss")}
+    cause = workload["causes"][metric]
     assert cause["status"] == "confirmed", cause
     return [u["label"] for c in cause["changes"] for u in c["units"]]
 
@@ -174,14 +176,16 @@ def test_waiting_is_reported_as_blocking(project: Project) -> None:
 
 @pytest.mark.skipif(not shutil.which("gcc"), reason="needs a C compiler")
 def test_compiled_language_through_commands(project: Project) -> None:
+    # The recurrence keeps the compiler from removing the loop.  A volatile counter would too, but its
+    # speed depends on where the stack lands and varies twofold between identical processes.
     code = (
         "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nlong helper(long n)\n{\n    return n + 1;\n}\n\n"
-        "long work(long n)\n{\n    long s = 0;\n    for (volatile long i = 0; i < n; i++)\n        s += i;\n    return s;\n}\n\n"
+        "long work(long n)\n{\n    unsigned long s = 0;\n    for (long i = 0; i < n; i++)\n        s = s * 31 + i;\n    return s;\n}\n\n"
         'int main(void)\n{\n    printf("%ld\\n", helper(work(20000000)));\n    return 0;\n}\n'
     )
     config = FAST + 'setup = ["gcc", "-O1", "-o", "app", "a.c"]\n[[workload]]\nname = "app"\ncommand = ["./app"]\n'
     base = project.commit(files={"a.c": code, "perfculprit.toml": config, ".gitignore": "app\n"})
-    slow = code.replace("return n + 1", "return 1 + n").replace("i < n;", "i < 2 * n;").replace("s += i;", "s += i / 2;")
+    slow = code.replace("return n + 1", "return 1 + n").replace("i < n;", "i < 2 * n;").replace("s * 31 + i;", "s * 31 + i / 2;")
     report = run(project, base, project.commit(files={"a.c": slow}))
     assert causes(report, "time") == ["a.c::long work(long n)"]
 
