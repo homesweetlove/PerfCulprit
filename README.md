@@ -1,6 +1,16 @@
+<p align="center">
+  <strong>English</strong> |
+  <a href="./README.ko.md">한국어</a> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
+
 # PerfCulprit
 
-[한국어](README.ko.md) · [Configuration (Korean)](docs/configuration.md) · [Design (Korean)](docs/design.md) · [Evaluation (Korean)](docs/evaluation.md) · [Example report](docs/example-report.html)
+[Configuration (Korean)](docs/configuration.md) · [Design (Korean)](docs/design.md) · [Evaluation (Korean)](docs/evaluation.md) · [Example report](docs/example-report.html)
 
 Measures your code before and after a change, finds performance regressions, and **proves which change caused them by reverting it and measuring again**. A change can pass every functional test and still be slower, and the faster you change code with AI, the harder that is to spot by eye.
 
