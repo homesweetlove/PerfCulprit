@@ -1,6 +1,16 @@
+<p align="center">
+  <a href="./README.md">English</a> |
+  <strong>한국어</strong> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
+
 # PerfCulprit
 
-[English](README.md) · [설정](docs/configuration.md) · [설계](docs/design.md) · [평가 결과](docs/evaluation.md) · [예시 보고서](docs/example-report.html)
+[설정](docs/configuration.md) · [설계](docs/design.md) · [평가 결과](docs/evaluation.md) · [예시 보고서](docs/example-report.html)
 
 커밋 전후의 성능을 측정해 회귀를 찾고, **어느 변경 때문인지 되돌려 재 보고 확인**하는 도구입니다. 기능 테스트를 모두 통과한 변경도 느려질 수 있습니다. AI로 코드를 빠르게 바꿀수록 그런 변경을 눈으로 가려내기 어렵습니다.
 
